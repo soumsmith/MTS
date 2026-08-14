@@ -1,0 +1,15 @@
+# Fichiers générés par le système d'exploitation
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Archives et fichiers temporaires
+*.tmp
+*.log

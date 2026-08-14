@@ -152,18 +152,44 @@ et ajoutez un bouton `<button type="submit" class="btn btn-primary btn-block">En
 
 ---
 
-## 6. Mettre le site en ligne
+## 6. Mise en ligne — GitHub Pages
 
-Le site étant 100 % statique, il se publie partout :
+Le site est publié automatiquement sur **GitHub Pages** à partir du dépôt
+[github.com/soumsmith/MTS](https://github.com/soumsmith/MTS).
 
-| Solution | Comment |
-|---|---|
-| **Hébergeur mutualisé** (ivoirien ou autre) | Envoyez le contenu du dossier `site/` dans `public_html/` via FTP |
-| **Netlify** | Glissez-déposez le dossier `site/` sur [app.netlify.com/drop](https://app.netlify.com/drop) |
-| **Vercel / Cloudflare Pages / GitHub Pages** | Poussez le dossier et pointez la racine sur `site/` |
+**Adresse du site : https://soumsmith.github.io/MTS/**
 
-Prévoyez ensuite un nom de domaine (`.ci` ou `.com`) et un certificat HTTPS — gratuit et
-automatique chez Netlify, Vercel et Cloudflare.
+### Comment ça marche
+
+Le fichier `.github/workflows/deploy.yml` (à la racine du dépôt) met en ligne le contenu du
+dossier `site/` à **chaque `git push` sur la branche `main`**. Aucune manipulation n'est
+nécessaire : modifiez un fichier, poussez, le site est à jour en une à deux minutes.
+
+```bash
+git add . && git commit -m "Mise à jour des tarifs" && git push
+```
+
+L'avancement de chaque publication est visible dans l'onglet **Actions** du dépôt.
+En cas de besoin, on peut aussi relancer la publication à la main depuis cet onglet
+(bouton « Run workflow »).
+
+### Réglage à faire une seule fois
+
+Dans le dépôt GitHub : **Settings → Pages → Build and deployment → Source : `GitHub Actions`**.
+Sans ce réglage, le workflow échoue et le site ne se publie pas.
+
+### Brancher un nom de domaine (`.ci` ou `.com`)
+
+1. Achetez le domaine, puis chez votre registrar créez un enregistrement `CNAME`
+   pointant `www` vers `soumsmith.github.io`.
+2. Dans **Settings → Pages → Custom domain**, saisissez le domaine et validez.
+3. Cochez **Enforce HTTPS** une fois le certificat généré (quelques minutes).
+
+### Autres hébergements possibles
+
+Le site étant 100 % statique, il fonctionne aussi tel quel sur **Netlify** ou **Vercel**
+(connectez le dépôt, dossier de publication : `site`), ou sur un hébergement classique en
+envoyant le contenu de `site/` dans `public_html/` par FTP.
 
 ### Avant la mise en ligne — liste de contrôle
 
