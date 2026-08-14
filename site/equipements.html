@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vente d'équipements de sécurité et réseau à Abidjan | Master Technology Systems</title>
+<meta name="description" content="Caméras IP, enregistreurs NVR, pointeuses biométriques, centrales d'alarme, switchs PoE, bornes Wi-Fi, baies de brassage, câble et fibre optique. Catalogue MTS, devis sous 24 h.">
+<meta name="theme-color" content="#14406b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <ul class="topbar__list">
+      <li><i data-icon="pin"></i> <span data-config="adresse-complete"></span></li>
+      <li><i data-icon="clock"></i> Lun – Ven : 8h00 – 18h00</li>
+    </ul>
+    <ul class="topbar__list">
+      <li><i data-icon="phone"></i> <a href="#" data-href="tel" data-config="tel"></a></li>
+      <li><i data-icon="mail"></i> <a href="#" data-href="email" data-config="email"></a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Master Technology Systems" width="220" height="46"></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Nos services</a>
+      <a href="equipements.html">Équipements</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-primary" href="devis.html">Demander un devis</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="#" data-href="tel"><i data-icon="phone"></i><span data-config="tel"></span></a>
+      <a class="btn btn-primary btn-sm" href="devis.html">Devis gratuit</a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <i class="icon-open" data-icon="menu"></i><i class="icon-close" data-icon="close"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> <span>/</span> <span>Équipements</span></nav>
+    <h1>Vente d'équipements</h1>
+    <p class="lead">Le matériel professionnel que nous installons chaque jour, disponible à la vente —
+      à l'unité comme en projet complet. Sélectionnez les produits qui vous intéressent :
+      ils s'ajoutent à votre demande de devis, que vous nous envoyez en un clic.</p>
+  </div>
+</section>
+
+<!-- ===================== Barre de filtres ===================== -->
+<div class="catalog-bar">
+  <div class="wrap catalog-bar__inner">
+    <div class="search">
+      <i data-icon="search"></i>
+      <label class="sr-only" for="catalog-search">Rechercher un équipement</label>
+      <input type="search" id="catalog-search" placeholder="Rechercher : caméra, switch, badge…" autocomplete="off">
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" class="filter is-active" data-filter="all">Tout</button>
+      <button type="button" class="filter" data-filter="videosurveillance">Vidéosurveillance</button>
+      <button type="button" class="filter" data-filter="controle-acces">Contrôle d'accès</button>
+      <button type="button" class="filter" data-filter="alarme">Alarme &amp; incendie</button>
+      <button type="button" class="filter" data-filter="reseau">Réseaux</button>
+      <button type="button" class="filter" data-filter="interphonie">Interphonie</button>
+      <button type="button" class="filter" data-filter="energie">Énergie</button>
+    </div>
+    <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
+  </div>
+</div>
+
+<!-- ===================== Catalogue ===================== -->
+<section class="section" style="padding-top:44px">
+  <div class="wrap">
+    <div class="alert alert--info" style="margin-bottom:28px">
+      <i data-icon="clipboard"></i>
+      <span><b>Prix sur devis.</b> Les tarifs dépendent des quantités, du modèle exact retenu et de
+        l'installation éventuelle. Ajoutez vos produits à la demande de devis : nous revenons vers
+        vous sous 24 h ouvrées avec un chiffrage ferme.</span>
+    </div>
+
+    <div class="product-grid" id="product-grid"><!-- Généré par assets/js/main.js --></div>
+  </div>
+</section>
+
+<!-- ===================== Réassurance vente ===================== -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="grid grid-4">
+      <div class="card reveal"><div class="card__icon"><i data-icon="shieldCheck"></i></div><h3>Matériel garanti</h3><p>Équipements professionnels, garantie constructeur mentionnée sur chaque devis.</p></div>
+      <div class="card reveal" data-delay="1"><div class="card__icon"><i data-icon="truck"></i></div><h3>Livraison Abidjan</h3><p>Remise sur place au Plateau ou livraison sur votre site, dans tout le district.</p></div>
+      <div class="card reveal" data-delay="2"><div class="card__icon"><i data-icon="tools"></i></div><h3>Pose en option</h3><p>Achat seul ou fourniture posée : c'est vous qui choisissez, le devis distingue les deux.</p></div>
+      <div class="card reveal" data-delay="3"><div class="card__icon"><i data-icon="search"></i></div><h3>Sourcing sur demande</h3><p>Un modèle précis ou une marque particulière&nbsp;? Nous le recherchons pour vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Vous ne trouvez pas votre équipement&nbsp;?</h2>
+      <p class="lead">Ce catalogue présente nos références les plus demandées. Nous fournissons
+        bien d'autres marques et modèles — dites-nous ce qu'il vous faut.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="#" data-href="whatsapp"><i data-icon="whatsapp"></i> Écrire sur WhatsApp</a>
+        <a class="btn btn-ghost" href="contact.html">Formulaire de contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo.png" alt="Master Technology Systems">
+      <p>Master Technology Systems conçoit, installe et maintient vos systèmes de sécurité
+         électronique et vos infrastructures réseau, et vous fournit les équipements associés.</p>
+      <div class="socials">
+        <a href="#" data-href="whatsapp" aria-label="WhatsApp"><i data-icon="whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Nos services</h4>
+      <ul class="footer-links">
+        <li><a href="services.html#securite">Sécurité électronique</a></li>
+        <li><a href="services.html#reseaux">Réseaux informatiques</a></li>
+        <li><a href="services.html#accompagnement">Accompagnement &amp; suivi</a></li>
+        <li><a href="services.html#maintenance">Contrats de maintenance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Équipements</h4>
+      <ul class="footer-links">
+        <li><a href="equipements.html?cat=videosurveillance">Vidéosurveillance</a></li>
+        <li><a href="equipements.html?cat=controle-acces">Contrôle d'accès</a></li>
+        <li><a href="equipements.html?cat=alarme">Alarme &amp; incendie</a></li>
+        <li><a href="equipements.html?cat=reseau">Réseaux &amp; connectivité</a></li>
+        <li><a href="equipements.html">Tout le catalogue</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><i data-icon="pin"></i><span data-config="adresse-complete"></span></li>
+        <li><i data-icon="phone"></i><a href="#" data-href="tel" data-config="tel"></a></li>
+        <li><i data-icon="mail"></i><a href="#" data-href="email" data-config="email"></a></li>
+        <li><i data-icon="clock"></i><span data-config="horaires"></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-config="annee"></span> Master Technology Systems — Tous droits réservés.</span>
+      <span>Sécurisez vos locaux. Connectez votre activité.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="quote-fab" id="quote-fab" href="devis.html"><i data-icon="cart"></i> Mon devis <span class="count">0</span></a>
+<a class="wa-fab" href="#" data-href="whatsapp" aria-label="Nous écrire sur WhatsApp"><i data-icon="whatsapp"></i></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

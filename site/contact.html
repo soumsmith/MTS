@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Master Technology Systems, Abidjan Plateau</title>
+<meta name="description" content="Contactez Master Technology Systems à Abidjan-Plateau : téléphone, WhatsApp, e-mail et formulaire. Étude, devis et visite technique gratuits.">
+<meta name="theme-color" content="#14406b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <ul class="topbar__list">
+      <li><i data-icon="pin"></i> <span data-config="adresse-complete"></span></li>
+      <li><i data-icon="clock"></i> Lun – Ven : 8h00 – 18h00</li>
+    </ul>
+    <ul class="topbar__list">
+      <li><i data-icon="phone"></i> <a href="#" data-href="tel" data-config="tel"></a></li>
+      <li><i data-icon="mail"></i> <a href="#" data-href="email" data-config="email"></a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Master Technology Systems" width="220" height="46"></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Nos services</a>
+      <a href="equipements.html">Équipements</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-primary" href="devis.html">Demander un devis</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="#" data-href="tel"><i data-icon="phone"></i><span data-config="tel"></span></a>
+      <a class="btn btn-primary btn-sm" href="devis.html">Devis gratuit</a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <i class="icon-open" data-icon="menu"></i><i class="icon-close" data-icon="close"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> <span>/</span> <span>Contact</span></nav>
+    <h1>Contactez-nous</h1>
+    <p class="lead">Un projet à sécuriser, un réseau à déployer ou simplement une question de prix
+      sur un équipement&nbsp;? Écrivez-nous — nous répondons sous 24 h ouvrées.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap quote-layout">
+
+    <!-- ---------- Formulaire ---------- -->
+    <div class="panel">
+      <h2 style="margin-bottom:6px">Écrivez-nous</h2>
+      <p style="font-size:.93rem;color:var(--muted)">
+        Ce site est un site vitrine&nbsp;: en cliquant sur un bouton d'envoi, votre message est
+        préparé dans WhatsApp ou dans votre logiciel de messagerie, et il vous reste à confirmer l'envoi.
+      </p>
+
+      <div class="alert" id="contact-sent" hidden>
+        <i data-icon="checkCircle"></i>
+        <span><b>Message préparé.</b> Terminez l'envoi dans l'application qui vient de s'ouvrir.
+          Si rien ne s'est ouvert, appelez-nous directement au <span data-config="tel"></span>.</span>
+      </div>
+
+      <form id="contact-form" novalidate style="margin-top:20px">
+        <div class="field-row">
+          <div class="field">
+            <label for="c-nom">Nom &amp; prénoms <span class="req">*</span></label>
+            <input type="text" id="c-nom" name="nom" required placeholder="Ex. Koffi Amani">
+          </div>
+          <div class="field">
+            <label for="c-tel">Téléphone <span class="req">*</span></label>
+            <input type="tel" id="c-tel" name="tel" required placeholder="07 00 00 00 00">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="c-societe">Société / organisation</label>
+            <input type="text" id="c-societe" name="societe" placeholder="Facultatif">
+          </div>
+          <div class="field">
+            <label for="c-email">E-mail</label>
+            <input type="email" id="c-email" name="email" placeholder="vous@exemple.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-sujet">Objet de votre demande <span class="req">*</span></label>
+          <select id="c-sujet" name="sujet" required>
+            <option value="Demande de devis">Demande de devis</option>
+            <option value="Vidéosurveillance">Vidéosurveillance</option>
+            <option value="Contrôle d'accès">Contrôle d'accès</option>
+            <option value="Alarme &amp; incendie">Alarme &amp; incendie</option>
+            <option value="Réseau informatique / Wi-Fi / fibre">Réseau informatique / Wi-Fi / fibre</option>
+            <option value="Achat d'équipements">Achat d'équipements</option>
+            <option value="Maintenance / dépannage">Maintenance / dépannage</option>
+            <option value="Autre demande">Autre demande</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-message">Votre message <span class="req">*</span></label>
+          <textarea id="c-message" name="message" required placeholder="Décrivez votre site, votre besoin et vos contraintes de délai…"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary btn-block" id="contact-whatsapp">
+            <i data-icon="whatsapp"></i> Envoyer via WhatsApp
+          </button>
+          <button type="button" class="btn btn-outline btn-block" id="contact-email">
+            <i data-icon="mail"></i> Envoyer par e-mail
+          </button>
+        </div>
+
+        <p class="form-note">
+          Vos informations servent uniquement à traiter votre demande. Elles ne sont ni revendues,
+          ni transmises à des tiers.
+        </p>
+      </form>
+    </div>
+
+    <!-- ---------- Coordonnées ---------- -->
+    <div>
+      <div class="panel" style="margin-bottom:24px">
+        <h3>Nos coordonnées</h3>
+        <div class="contact-item">
+          <div class="contact-item__icon"><i data-icon="phone"></i></div>
+          <div><b>Téléphone</b><a href="#" data-href="tel" data-config="tel"></a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon"><i data-icon="whatsapp"></i></div>
+          <div><b>WhatsApp</b><a href="#" data-href="whatsapp">Démarrer une conversation</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon"><i data-icon="mail"></i></div>
+          <div><b>E-mail</b><a href="#" data-href="email" data-config="email"></a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon"><i data-icon="pin"></i></div>
+          <div><b>Adresse</b><span data-config="adresse-complete"></span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon"><i data-icon="clock"></i></div>
+          <div><b>Horaires d'ouverture</b><span data-config="horaires"></span></div>
+        </div>
+      </div>
+
+      <div class="panel panel--tint">
+        <h3>Besoin d'une réponse rapide&nbsp;?</h3>
+        <p style="font-size:.94rem">Pour une panne bloquante ou une demande urgente, l'appel
+          téléphonique reste le moyen le plus efficace de nous joindre.</p>
+        <div class="btn-group" style="margin-top:18px">
+          <a class="btn btn-navy btn-block" href="#" data-href="tel"><i data-icon="phone"></i> Nous appeler</a>
+          <a class="btn btn-outline btn-block" href="#" data-href="whatsapp"><i data-icon="whatsapp"></i> Écrire sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== Carte ===================== -->
+<section class="section section--tint" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Nous trouver</span>
+      <h2>Abidjan — Plateau</h2>
+      <p class="lead">Notre base se situe au Plateau, le quartier d'affaires d'Abidjan.
+        Merci de prendre rendez-vous avant de passer, nos équipes sont souvent en intervention.</p>
+    </div>
+    <div class="map-frame">
+      <iframe
+        title="Localisation de Master Technology Systems — Abidjan Plateau"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.0400%2C5.3080%2C-4.0060%2C5.3360&amp;layer=mapnik"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p style="text-align:center;font-size:.84rem;color:var(--muted);margin-top:14px">
+      Carte indicative du Plateau. Remplacez l'adresse exacte dans
+      <code>assets/js/data.js</code> et le repère de la carte dans <code>contact.html</code>.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== FAQ courte ===================== -->
+<section class="section">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Avant de nous écrire</span>
+      <h2>Trois réponses rapides</h2>
+    </div>
+    <details class="faq">
+      <summary>Combien coûte une installation&nbsp;?</summary>
+      <div class="faq__body">Cela dépend entièrement de la surface, du nombre de points à couvrir
+        et de la qualité de matériel retenue. C'est précisément pourquoi la visite technique et
+        le devis sont gratuits : nous préférons un chiffre juste à une fourchette qui ne veut rien dire.</div>
+    </details>
+    <details class="faq">
+      <summary>Sous quel délai intervenez-vous&nbsp;?</summary>
+      <div class="faq__body">La visite technique est généralement planifiée sous 48 à 72 h.
+        Le délai de chantier dépend du volume de matériel à approvisionner et vous est confirmé
+        dans le devis.</div>
+    </details>
+    <details class="faq">
+      <summary>Reprenez-vous une installation faite par quelqu'un d'autre&nbsp;?</summary>
+      <div class="faq__body">Oui, régulièrement. Nous auditons l'existant, vous disons franchement
+        ce qui est récupérable et ce qui ne l'est pas, puis nous chiffrons la remise à niveau.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo.png" alt="Master Technology Systems">
+      <p>Master Technology Systems conçoit, installe et maintient vos systèmes de sécurité
+         électronique et vos infrastructures réseau, et vous fournit les équipements associés.</p>
+      <div class="socials">
+        <a href="#" data-href="whatsapp" aria-label="WhatsApp"><i data-icon="whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Nos services</h4>
+      <ul class="footer-links">
+        <li><a href="services.html#securite">Sécurité électronique</a></li>
+        <li><a href="services.html#reseaux">Réseaux informatiques</a></li>
+        <li><a href="services.html#accompagnement">Accompagnement &amp; suivi</a></li>
+        <li><a href="services.html#maintenance">Contrats de maintenance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Équipements</h4>
+      <ul class="footer-links">
+        <li><a href="equipements.html?cat=videosurveillance">Vidéosurveillance</a></li>
+        <li><a href="equipements.html?cat=controle-acces">Contrôle d'accès</a></li>
+        <li><a href="equipements.html?cat=alarme">Alarme &amp; incendie</a></li>
+        <li><a href="equipements.html?cat=reseau">Réseaux &amp; connectivité</a></li>
+        <li><a href="equipements.html">Tout le catalogue</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><i data-icon="pin"></i><span data-config="adresse-complete"></span></li>
+        <li><i data-icon="phone"></i><a href="#" data-href="tel" data-config="tel"></a></li>
+        <li><i data-icon="mail"></i><a href="#" data-href="email" data-config="email"></a></li>
+        <li><i data-icon="clock"></i><span data-config="horaires"></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-config="annee"></span> Master Technology Systems — Tous droits réservés.</span>
+      <span>Sécurisez vos locaux. Connectez votre activité.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="quote-fab" id="quote-fab" href="devis.html"><i data-icon="cart"></i> Mon devis <span class="count">0</span></a>
+<a class="wa-fab" href="#" data-href="whatsapp" aria-label="Nous écrire sur WhatsApp"><i data-icon="whatsapp"></i></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

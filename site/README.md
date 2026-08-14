@@ -1,0 +1,199 @@
+# Site web — Master Technology Systems
+
+Site vitrine statique (HTML / CSS / JavaScript, sans dépendance ni étape de compilation)
+présentant les services de MTS et son catalogue d'équipements, avec un panier de demande
+de devis envoyée par WhatsApp ou par e-mail.
+
+---
+
+## 1. Ouvrir le site
+
+Double-cliquez sur `index.html`. C'est tout — aucun serveur n'est nécessaire.
+
+> Une seule fonction dépend d'un vrai serveur : le pré-filtrage du catalogue par
+> l'URL (`equipements.html?cat=reseau`) fonctionne aussi en local, mais si vous voulez
+> tester dans des conditions réelles, lancez depuis ce dossier :
+>
+> ```bash
+> python -m http.server 8000
+> ```
+>
+> puis ouvrez `http://localhost:8000`.
+
+---
+
+## 2. Arborescence
+
+```
+site/
+├── index.html          Accueil
+├── services.html       Détail des 3 pôles + FAQ
+├── equipements.html    Catalogue filtrable
+├── devis.html          Panier de devis + formulaire
+├── a-propos.html       Présentation de l'entreprise
+├── contact.html        Coordonnées, formulaire, carte
+├── README.md
+└── assets/
+    ├── css/style.css   Toute la mise en forme
+    ├── js/data.js      ← LE FICHIER À MODIFIER (coordonnées + catalogue)
+    ├── js/main.js      Comportements (menu, filtres, panier de devis)
+    └── img/            logo.png, favicon.svg, flyer.jpeg
+```
+
+---
+
+## 3. Modifier vos coordonnées
+
+Tout est regroupé en haut de **`assets/js/data.js`**, dans `MTS_CONFIG`.
+Elles se propagent automatiquement sur les 6 pages (en-tête, pied de page, liens
+`tel:`, `mailto:` et WhatsApp).
+
+```js
+const MTS_CONFIG = {
+  telephone: "+225 07 48 01 12 47",
+  whatsapp:  "2250748011247",   // format international, sans + ni espace
+  email:     "contact@mastertechnologysystems.ci",
+  adresse:   "Abidjan, Plateau",
+  horaires:  "Lundi – Vendredi : 8h00 – 18h00 · Samedi : 9h00 – 13h00",
+  ...
+};
+```
+
+> ⚠️ **À faire en priorité :** l'adresse e-mail est un **exemple**. Remplacez-la par votre
+> adresse professionnelle réelle, sinon les demandes envoyées par e-mail se perdront.
+
+### Réseaux sociaux
+
+Dans le pied de page de chaque `.html`, un bloc `<!-- ... -->` contient les liens Facebook
+et LinkedIn. Retirez les balises de commentaire et mettez vos URL pour les afficher.
+
+---
+
+## 4. Modifier le catalogue d'équipements
+
+Toujours dans `assets/js/data.js`, tableau `MTS_PRODUITS`. Chaque produit est un bloc :
+
+```js
+{
+  id: "cam-bullet-4mp",              // identifiant unique, sans espace ni accent
+  cat: "videosurveillance",          // voir la liste des catégories ci-dessous
+  art: "bullet",                     // illustration (voir MTS_ART)
+  badge: "populaire",                // "populaire", "nouveau" ou à supprimer
+  prix: null,                        // null → « Sur devis »
+  nom: "Caméra IP bullet 4 MP",
+  desc: "Caméra extérieure haute définition, vision nocturne jusqu'à 30 m.",
+  specs: ["4 MP", "IR 30 m", "IP67", "PoE"]
+},
+```
+
+**Catégories disponibles** (champ `cat`) : `videosurveillance`, `controle-acces`,
+`alarme`, `reseau`, `interphonie`, `energie`.
+
+### Afficher des prix
+
+Par défaut tous les produits affichent **« Sur devis »** — c'est volontaire, aucun prix
+n'a été inventé. Pour afficher un tarif réel :
+
+```js
+prix: "185 000 FCFA",
+```
+
+Le libellé « Prix indicatif HT » s'ajoute automatiquement en dessous.
+
+### Illustrations produits
+
+Les visuels sont des dessins vectoriels intégrés (pas de photos), listés dans `MTS_ART` :
+`bullet`, `dome`, `ptz`, `solar`, `nvr`, `kit`, `monitor`, `biometric`, `badge`, `maglock`,
+`barrier`, `alarm`, `pir`, `smoke`, `siren`, `fence`, `switch`, `router`, `ap`, `rack`,
+`patch`, `cable`, `fiber`, `rj45`, `intercom`, `ups`, `psu`, `tester`, `panel`.
+
+**Pour utiliser de vraies photos produits** à la place, remplacez dans `assets/js/main.js`,
+fonction `productCard()`, la ligne `svgArt(p.art)` par :
+
+```js
+'<img src="assets/img/produits/' + p.id + '.jpg" alt="' + p.nom + '" loading="lazy">'
+```
+
+puis déposez vos photos dans `assets/img/produits/` en les nommant d'après l'`id` du produit
+(ex. `cam-bullet-4mp.jpg`). Format conseillé : 800 × 550 px, fond blanc, moins de 150 Ko.
+
+---
+
+## 5. Comment fonctionne la demande de devis
+
+1. Le visiteur clique sur **« Au devis »** sur les fiches produits.
+2. La sélection est mémorisée dans son navigateur (`localStorage`) — il peut fermer la page
+   et revenir plus tard.
+3. Sur `devis.html`, il ajuste les quantités, remplit ses coordonnées, puis choisit
+   **WhatsApp** ou **e-mail**.
+4. Un message pré-rempli s'ouvre, listant les produits et ses coordonnées. **Il doit encore
+   appuyer sur « Envoyer »** dans l'application.
+
+Ce fonctionnement ne nécessite ni serveur ni base de données — mais il implique que
+**rien n'est enregistré de votre côté** tant que le client n'a pas envoyé son message.
+
+### Passer à un vrai formulaire par e-mail (optionnel)
+
+Si vous préférez recevoir les demandes directement dans votre boîte mail sans que le client
+ait à confirmer, créez un compte gratuit sur [Formspree](https://formspree.io) ou
+[Web3Forms](https://web3forms.com), puis dans `devis.html` et `contact.html` remplacez :
+
+```html
+<form id="quote-form" novalidate>
+```
+
+par :
+
+```html
+<form id="quote-form" action="https://formspree.io/f/VOTRE_ID" method="POST">
+```
+
+et ajoutez un bouton `<button type="submit" class="btn btn-primary btn-block">Envoyer</button>`.
+
+---
+
+## 6. Mettre le site en ligne
+
+Le site étant 100 % statique, il se publie partout :
+
+| Solution | Comment |
+|---|---|
+| **Hébergeur mutualisé** (ivoirien ou autre) | Envoyez le contenu du dossier `site/` dans `public_html/` via FTP |
+| **Netlify** | Glissez-déposez le dossier `site/` sur [app.netlify.com/drop](https://app.netlify.com/drop) |
+| **Vercel / Cloudflare Pages / GitHub Pages** | Poussez le dossier et pointez la racine sur `site/` |
+
+Prévoyez ensuite un nom de domaine (`.ci` ou `.com`) et un certificat HTTPS — gratuit et
+automatique chez Netlify, Vercel et Cloudflare.
+
+### Avant la mise en ligne — liste de contrôle
+
+- [ ] Remplacer l'adresse e-mail dans `data.js`
+- [ ] Vérifier le numéro WhatsApp (`2250748011247`)
+- [ ] Préciser l'adresse exacte au Plateau (`data.js` + repère de carte dans `contact.html`)
+- [ ] Compléter ou retirer les liens réseaux sociaux dans les pieds de page
+- [ ] Ajuster les chiffres de la page d'accueil (section bleu marine) selon votre réalité
+- [ ] Ajouter vos vraies références clients / réalisations si vous le souhaitez
+- [ ] Renseigner les prix des produits que vous voulez afficher publiquement
+- [ ] Ajouter les mentions légales et le RCCM si vous y êtes tenu
+
+---
+
+## 7. Personnaliser les couleurs
+
+En haut de `assets/css/style.css`, section `:root` :
+
+```css
+--navy:   #14406b;   /* bleu du logo   */
+--orange: #f7941e;   /* orange du logo */
+--red:    #ee4b1e;   /* rouge-orangé   */
+```
+
+Une seule modification suffit, la couleur se propage à tout le site.
+
+---
+
+## 8. Compatibilité
+
+Testé sur les versions récentes de Chrome, Edge, Firefox et Safari, sur ordinateur,
+tablette et mobile. Les polices sont chargées depuis Google Fonts ; sans connexion,
+le site reste parfaitement lisible avec les polices du système.
