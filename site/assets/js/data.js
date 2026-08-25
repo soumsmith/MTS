@@ -14,7 +14,7 @@
 const MTS_CONFIG = {
   nom: "Master Technology Systems",
   sigle: "MTS",
-  slogan: "Sécurisez vos locaux. Connectez votre activité.",
+  slogan: "Sécurisez vos locaux. Connectez votre activité. Digitalisez vos métiers.",
 
   telephone: "+225 07 48 01 12 47",
   // Numéro WhatsApp au format international, sans espace ni « + ».
@@ -273,7 +273,23 @@ const MTS_ART = {
     <rect x="11" y="15" width="42" height="30" rx="2" fill="${L}"/>
     <path d="M11 25h42M11 35h42M25 15v30M39 15v30" stroke="${N}" stroke-width="1.6" opacity=".35"/>
     <rect x="12" y="16" width="12" height="8" rx="1" fill="${O}" opacity=".85"/>
-    <path d="M20 50v6h24v-6" stroke="${N}" stroke-width="3" fill="none"/>`
+    <path d="M20 50v6h24v-6" stroke="${N}" stroke-width="3" fill="none"/>`,
+
+  appli: `<rect x="2" y="8" width="42" height="32" rx="4" fill="${N}"/>
+    <rect x="2" y="8" width="42" height="7" rx="3.5" fill="${L}"/>
+    <circle cx="7.5" cy="11.5" r="1.3" fill="${N}"/><circle cx="12" cy="11.5" r="1.3" fill="${N}"/>
+    <path d="m16 22-5 5 5 5M28 22l5 5-5 5M25 21l-6 12" stroke="${O}" stroke-width="2.4"
+      fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="38" y="24" width="22" height="34" rx="5" fill="${N}"/>
+    <rect x="41.5" y="29" width="15" height="21" rx="2" fill="${L}"/>
+    <circle cx="49" cy="54" r="2" fill="${L}"/>
+    <path d="M45 34h7M45 39h9M45 44h5" stroke="${N}" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>`,
+
+  conseil: `<path d="M32 6a15 15 0 0 0-9 27v6h18v-6a15 15 0 0 0-9-27Z" fill="${O}"/>
+    <path d="M23 43h18v5H23z" fill="${N}"/><path d="M26 51h12v4H26z" fill="${N}"/>
+    <path d="M32 33V22m0 0-4 4m4-4 4 4" stroke="${W}" stroke-width="2.4"
+      fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8 12l4 4M56 12l-4 4M4 33h5M55 33h5" stroke="${N}" stroke-width="3" stroke-linecap="round"/>`
 };
 
 /* --------------------------------------------------------------------------

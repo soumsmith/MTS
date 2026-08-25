@@ -113,6 +113,9 @@ p:last-child { margin-bottom: 0; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); }
+/* Les quatre pôles : 2 × 2 sur grand écran, pour laisser respirer les listes */
+.grid-offers { grid-template-columns: 1fr; }
+@media (min-width: 860px) { .grid-offers { grid-template-columns: repeat(2, 1fr); } }
 
 .text-orange { color: var(--orange); }
 .sr-only {
@@ -295,7 +298,8 @@ p:last-child { margin-bottom: 0; }
   background: rgba(255,255,255,.075);
   border: 1px solid rgba(255,255,255,.16);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  /* La marge basse réserve la place du badge « 24h » qui chevauche la carte */
+  padding: 26px 26px 46px;
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow-lg);
 }
@@ -318,7 +322,7 @@ p:last-child { margin-bottom: 0; }
 .hero-chip small { display: block; font-size: .74rem; font-weight: 400; color: rgba(255,255,255,.6); margin-top: 2px; }
 
 .hero-badge {
-  position: absolute; left: -22px; bottom: -26px;
+  position: absolute; left: -22px; bottom: -46px;
   display: flex; align-items: center; gap: 12px;
   padding: 14px 20px; border-radius: var(--radius);
   background: #fff; box-shadow: var(--shadow-lg);
@@ -328,7 +332,7 @@ p:last-child { margin-bottom: 0; }
 
 @media (max-width: 940px) {
   .hero__inner { grid-template-columns: 1fr; gap: 46px; }
-  .hero-badge { left: auto; right: 8px; bottom: -20px; }
+  .hero-badge { left: auto; right: 8px; bottom: -46px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -409,6 +413,9 @@ a.card:hover { color: var(--body); }
 }
 .offer:nth-child(2) .offer__head { background: linear-gradient(100deg, var(--orange-600), var(--red)); }
 .offer:nth-child(3) .offer__head { background: linear-gradient(100deg, var(--red), #c8341a); }
+.offer:nth-child(4) .offer__head { background: linear-gradient(100deg, #c8341a, #9c2510); }
+/* Le pôle logiciel se distingue par le bleu de la marque */
+.offer.offer--logiciel .offer__head { background: linear-gradient(100deg, var(--navy-600), var(--navy-900)); }
 .offer__head svg { width: 24px; height: 24px; flex: none; }
 .offer__head h3 {
   color: #fff; margin: 0; font-size: 1.28rem; text-transform: uppercase; letter-spacing: .01em;
