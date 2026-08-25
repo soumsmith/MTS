@@ -519,16 +519,121 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * Développement d'applications
+   * ------------------------------------------------------------------ */
+  function appCard(app) {
+    // Application publique → lien direct ; sinon → demande de démonstration
+    const enLigne = !!app.url;
+    const lienPrincipal = enLigne
+      ? '<a class="btn btn-navy" href="' + app.url + '" target="_blank" rel="noopener">' +
+        app.libelle + " " + svgIcon("arrowRight") + "</a>"
+      : '<a class="btn btn-navy" href="contact.html?sujet=' + app.id + '">' +
+        "Demander une démonstration</a>";
+
+    const etat = enLigne
+      ? '<span class="app-card__state">' + svgIcon("sparkles") + " En ligne</span>"
+      : '<span class="app-card__state">' + svgIcon("code") + " Sur demande</span>";
+
+    return (
+      '<article class="app-card app-card--' + app.couleur + ' reveal">' +
+        '<div class="app-card__head">' +
+          '<div class="app-card__icon">' + svgIcon(app.icone) + "</div>" +
+          etat +
+        "</div>" +
+        '<div class="app-card__body">' +
+          "<h3>" + app.nom + "</h3>" +
+          '<p class="app-card__cat">' + app.categorie + "</p>" +
+          "<p>" + app.desc + "</p>" +
+          '<p class="app-card__label">Pour qui ?</p>' +
+          '<ul class="tags">' + app.pourQui.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+          '<ul class="check-list">' +
+            app.atouts.map((a) => "<li>" + svgIcon("check") + "<span>" + a + "</span></li>").join("") +
+          "</ul>" +
+          '<div class="app-card__foot">' + lienPrincipal +
+            '<a class="btn btn-outline" href="contact.html?sujet=' + app.id + '">Nous écrire</a>' +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function initApplications() {
+    const host = $("#app-sectors");
+    if (!host) return;
+
+    host.innerHTML = MTS_SECTEURS_APPS.map(function (sec, i) {
+      const corps = sec.apps && sec.apps.length
+        ? '<div class="app-grid">' + sec.apps.map(appCard).join("") + "</div>"
+        : "";
+
+      const expertise = sec.expertise && sec.expertise.length
+        ? '<div class="expertise-grid">' + sec.expertise.map((e) =>
+            '<div class="expertise reveal">' +
+              '<div class="expertise__icon">' + svgIcon(e.icone) + "</div>" +
+              "<div><b>" + e.titre + "</b><span>" + e.desc + "</span></div>" +
+            "</div>").join("") + "</div>" +
+          '<div class="btn-group" style="margin-top:28px">' +
+            '<a class="btn btn-primary" href="contact.html?sujet=' + sec.slug + '">' +
+              "Décrire mon projet " + svgIcon("arrowRight") + "</a>" +
+          "</div>"
+        : "";
+
+      return (
+        '<section class="section' + (i % 2 ? " section--tint" : "") + '" id="' + sec.slug + '">' +
+          '<div class="wrap">' +
+            '<div class="sector-head reveal">' +
+              '<div class="sector-head__icon">' + svgIcon(sec.icone) + "</div>" +
+              "<div><span class=\"eyebrow\">" + sec.nom + "</span>" +
+              "<h2>" + sec.titre + "</h2>" +
+              "<p>" + sec.accroche + "</p></div>" +
+            "</div>" +
+            corps + expertise +
+          "</div>" +
+        "</section>"
+      );
+    }).join("");
+  }
+
+  /** Pré-sélectionne l'objet du formulaire de contact via contact.html?sujet=… */
+  function initSujetContact() {
+    const select = $("#c-sujet");
+    if (!select) return;
+    const sujet = new URLSearchParams(location.search).get("sujet");
+    if (!sujet) return;
+
+    // Sujet générique utilisé par les boutons « Décrire mon projet »
+    let libelle = sujet === "developpement" ? "Développement d'applications" : null;
+
+    MTS_SECTEURS_APPS.forEach(function (sec) {
+      if (sec.slug === sujet) libelle = "Développement d'applications — " + sec.nom;
+      (sec.apps || []).forEach(function (a) {
+        if (a.id === sujet) libelle = "Application " + a.nom;
+      });
+    });
+    if (!libelle) return;
+
+    // Ajoute l'option si elle n'existe pas déjà, puis la sélectionne
+    let option = Array.from(select.options).find((o) => o.value === libelle);
+    if (!option) {
+      option = new Option(libelle, libelle);
+      select.insertBefore(option, select.firstChild);
+    }
+    select.value = libelle;
+  }
+
+  /* ------------------------------------------------------------------ *
    * Démarrage
    * ------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", function () {
     initCategoryTiles();
+    initApplications();
     hydrateIcons(document);
     hydrateConfig();
     initHeader();
     initCatalog();
     initQuotePage();
     initContactForm();
+    initSujetContact();
     refreshCartUI();
     initReveal();
   });

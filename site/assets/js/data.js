@@ -525,3 +525,185 @@ const MTS_PRODUITS = [
     specs: ["Pince à sertir", "Outil LSA", "Testeur", "Mallette rigide"]
   }
 ];
+
+/* --------------------------------------------------------------------------
+   6. Icônes supplémentaires (pôle développement d'applications)
+   -------------------------------------------------------------------------- */
+Object.assign(MTS_ICONS, {
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/>',
+  graduation: '<path d="m12 4 10 4-10 4-10-4Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/>',
+  fileCheck: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/>',
+  bookOpen: '<path d="M12 6.5C10.5 5 8.5 4.5 3 4.5v13c5.5 0 7.5.5 9 2 1.5-1.5 3.5-2 9-2v-13c-5.5 0-7.5.5-9 2Z"/><path d="M12 6.5v13"/>',
+  userRound: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  heartPulse: '<path d="M20.4 5.6a5 5 0 0 0-7.1 0L12 6.9l-1.3-1.3a5 5 0 1 0-7.1 7.1L12 21l8.4-8.3a5 5 0 0 0 0-7.1Z"/><path d="M3.5 12.5H8l1.5-3 2 5 1.5-2.5h5"/>',
+  wallet: '<path d="M3 7a2 2 0 0 1 2-2h13v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13h3"/>',
+  coins: '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3"/><path d="M3 11v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="14" rx="6" ry="3"/><path d="M9 14v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/>',
+  code: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/>',
+  smartphone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/>',
+  cloud: '<path d="M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.4 9.5Z"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3c-2.5 2.4-3.8 5.4-3.8 9s1.3 6.6 3.8 9c2.5-2.4 3.8-5.4 3.8-9S14.5 5.4 12 3Z"/>',
+  sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>',
+  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+  refresh: '<path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M3 21v-5h5M21 3v5h-5"/>',
+  lock2: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>'
+});
+
+/* --------------------------------------------------------------------------
+   7. Pôle « Développement d'applications »
+   --------------------------------------------------------------------------
+   Chaque application possède un champ « url » :
+     url: null                          → bouton « Demander une démonstration »
+                                          (renvoie vers le formulaire de contact)
+     url: "https://mon-application.ci"  → bouton d'accès qui ouvre le site
+   C'est la seule ligne à changer quand une application devient publique.
+   -------------------------------------------------------------------------- */
+const MTS_SECTEURS_APPS = [
+  {
+    slug: "education",
+    nom: "Éducation",
+    icone: "graduation",
+    titre: "Toute la chaîne éducative, de l'école à l'université",
+    accroche: "La suite Pouls Scolaire couvre l'établissement, l'enseignant, l'élève " +
+      "et sa famille — de la saisie des notes au premier emploi. Chaque application " +
+      "fonctionne seule, mais toutes parlent le même langage.",
+    apps: [
+      {
+        id: "pouls-pedagogie",
+        nom: "Pouls Pédagogie",
+        categorie: "Gestion pédagogique",
+        couleur: "bleu",
+        icone: "fileCheck",
+        desc: "Le cœur pédagogique de la suite Pouls Scolaire : saisie des notes par les " +
+              "enseignants et suivi des résultats de l'établissement, classe par classe.",
+        pourQui: ["Établissements scolaires", "Enseignants", "Directeurs des études"],
+        atouts: ["Saisie des notes en ligne par les enseignants",
+                 "Suivi des résultats par classe et par matière",
+                 "Accès distinct enseignants / administration"],
+        libelle: "Accéder",
+        url: "https://pedagogie.pouls-scolaire.net/"
+      },
+      {
+        id: "pouls-emploi",
+        nom: "Pouls Emploi",
+        categorie: "Emploi & carrières",
+        couleur: "bleu",
+        icone: "briefcase",
+        desc: "Plateforme de recherche d'emploi dédiée au secteur éducatif : offres, " +
+              "candidatures et mise en relation avec les établissements recruteurs.",
+        pourQui: ["Enseignants", "Personnel administratif", "Établissements recruteurs"],
+        atouts: ["Offres ciblées dans l'éducation", "Profils et CV valorisés",
+                 "Mise en relation directe recruteurs / candidats"],
+        libelle: "Voir les offres",
+        url: "https://emploi.pouls-scolaire.net/"
+      },
+      {
+        id: "pouls-lmd",
+        nom: "Pouls LMD",
+        categorie: "Enseignement supérieur",
+        couleur: "violet",
+        icone: "graduation",
+        desc: "Solution complète de gestion du système Licence-Master-Doctorat pour les " +
+              "universités et grandes écoles.",
+        pourQui: ["Universités", "Grandes écoles", "Étudiants", "Enseignants"],
+        atouts: ["Gestion des parcours LMD", "Suivi des crédits et des semestres",
+                 "Tableaux de bord pédagogiques"],
+        libelle: "Accéder",
+        url: "https://lmd.pouls-scolaire.net/"
+      },
+      {
+        id: "pouls-exam",
+        nom: "Pouls Exam",
+        categorie: "Examens & évaluations",
+        couleur: "vert",
+        icone: "fileCheck",
+        desc: "Solution de gestion des examens scolaires : planification, centres d'examen, " +
+              "copies et résultats centralisés.",
+        pourQui: ["Établissements scolaires", "Administrations", "Centres d'examen"],
+        atouts: ["Planification des sessions", "Gestion des centres et des copies",
+                 "Publication sécurisée des résultats"],
+        libelle: "Accéder",
+        url: "https://exam.pouls-scolaire.net/"
+      },
+      {
+        id: "parent-responsable",
+        nom: "Parent Responsable",
+        categorie: "Suivi parental",
+        couleur: "orange",
+        icone: "userRound",
+        desc: "Application mobile permettant aux parents de suivre l'actualité des écoles, " +
+              "les résultats scolaires et les informations liées à leurs enfants.",
+        pourQui: ["Parents d'élèves", "Écoles"],
+        atouts: ["Actualités de l'école en temps réel", "Suivi des résultats scolaires",
+                 "Communication école / famille"],
+        libelle: "Télécharger",
+        url: null
+      },
+      {
+        id: "tuteur-adom",
+        nom: "Tuteur Adom",
+        categorie: "Soutien scolaire",
+        couleur: "rose",
+        icone: "bookOpen",
+        desc: "Plateforme de soutien scolaire et de cours à domicile mettant en relation " +
+              "élèves, parents, enseignants et tuteurs qualifiés.",
+        pourQui: ["Parents", "Élèves", "Enseignants", "Tuteurs"],
+        atouts: ["Tuteurs vérifiés et qualifiés", "Cours à domicile ou en ligne",
+                 "Suivi de la progression"],
+        libelle: "Trouver un tuteur",
+        url: "https://tuteur-adom.pouls-scolaire.net/"
+      }
+    ]
+  },
+
+  {
+    slug: "sante",
+    nom: "Santé",
+    icone: "heartPulse",
+    titre: "Le terrain d'abord : des outils qui tiennent sans Internet",
+    accroche: "Un centre de santé rural n'a ni connexion stable ni informaticien. " +
+      "Nos applications de santé sont conçues pour cette réalité : elles fonctionnent " +
+      "hors ligne, en français, sur le matériel déjà présent.",
+    apps: [
+      {
+        id: "suivi-vaccination",
+        nom: "Suivi Vaccination",
+        categorie: "Registre PEV numérique",
+        couleur: "sante",
+        icone: "heartPulse",
+        desc: "Le registre du Programme Élargi de Vaccination, mais qui calcule tout seul : " +
+              "le carnet de chaque enfant se tient à jour, la liste des retardataires s'écrit " +
+              "d'elle-même et le rapport mensuel du district se prépare en un clic.",
+        pourQui: ["Centres de santé", "Districts sanitaires", "Agents PEV"],
+        atouts: ["Calendrier vaccinal national appliqué automatiquement",
+                 "Liste des retardataires avec le contact de la mère",
+                 "Rapport mensuel PEV exporté en Excel",
+                 "Fonctionne entièrement sans connexion Internet"],
+        libelle: "Voir l'application",
+        url: "https://suivi-vaccination.netlify.app/"
+      }
+    ]
+  },
+
+  {
+    slug: "finance",
+    nom: "Finances",
+    icone: "wallet",
+    titre: "Des outils de gestion financière conçus sur mesure",
+    accroche: "Nous développons pour les structures ivoiriennes les applications de gestion " +
+      "financière que les logiciels génériques ne couvrent pas : contraintes locales, " +
+      "Mobile Money et états attendus par vos tutelles.",
+    // Domaine d'expertise : projets menés sur cahier des charges.
+    // Pour présenter une application financière nommée, ajoutez-la dans « apps »
+    // exactement comme dans les secteurs Éducation et Santé ci-dessus.
+    apps: [],
+    expertise: [
+      { icone: "coins",      titre: "Caisse & trésorerie",      desc: "Encaissements, décaissements, arrêtés de caisse et suivi des soldes en temps réel." },
+      { icone: "wallet",     titre: "Microfinance",             desc: "Épargne, crédit, échéanciers de remboursement, relances et suivi du portefeuille." },
+      { icone: "fileCheck",  titre: "Facturation & règlements", desc: "Devis, factures, relances automatiques et suivi des impayés." },
+      { icone: "smartphone", titre: "Mobile Money",             desc: "Intégration des paiements Orange Money, MTN, Moov et Wave dans vos processus." },
+      { icone: "chart",      titre: "Pilotage & reporting",     desc: "Tableaux de bord et états financiers adaptés à vos obligations de reporting." },
+      { icone: "lock2",      titre: "Traçabilité",              desc: "Journal des opérations, droits par utilisateur et pistes d'audit complètes." }
+    ]
+  }
+];

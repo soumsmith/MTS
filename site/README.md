@@ -119,6 +119,58 @@ puis déposez vos photos dans `assets/img/produits/` en les nommant d'après l'`
 
 ---
 
+## 4 bis. Modifier le pôle « Développement d'applications »
+
+La page [applications.html](applications.html) est entièrement générée à partir de la
+constante `MTS_SECTEURS_APPS`, en bas de `assets/js/data.js`. Trois secteurs y sont
+définis : **Éducation**, **Santé** et **Finances**.
+
+### Rendre une application accessible en ligne
+
+Une seule ligne à changer, le champ `url` :
+
+```js
+url: null                                    // bouton « Demander une démonstration »
+url: "https://pedagogie.pouls-scolaire.net/" // bouton d'accès direct, ouvre un nouvel onglet
+```
+
+L'étiquette en haut de la carte suit automatiquement : **En ligne** si l'adresse est
+renseignée, **Sur demande** sinon.
+
+### Ajouter une application
+
+Copiez un bloc existant dans le tableau `apps` du secteur concerné et adaptez-le :
+
+```js
+{
+  id: "mon-application",            // identifiant unique, sans espace ni accent
+  nom: "Mon Application",
+  categorie: "Gestion commerciale", // sous-titre orange
+  couleur: "bleu",                  // bleu | violet | vert | orange | rose | sante
+  icone: "briefcase",               // voir la liste MTS_ICONS
+  desc: "Une phrase qui explique à quoi elle sert.",
+  pourQui: ["Commerçants", "Grossistes"],
+  atouts: ["Premier atout", "Deuxième atout", "Troisième atout"],
+  libelle: "Accéder",               // texte du bouton principal
+  url: null
+}
+```
+
+### Le secteur Finances
+
+Il ne présente pour l'instant **aucune application nommée** : son tableau `apps` est vide
+et le site affiche à la place six domaines d'expertise (`expertise`). Dès que vous
+disposez d'une application financière à mettre en avant, ajoutez-la dans `apps` comme
+ci-dessus — le bloc d'expertise et les cartes cohabitent sans conflit.
+
+### Le formulaire de contact pré-rempli
+
+Les boutons « Nous écrire » des cartes pointent vers `contact.html?sujet=<id>`. L'objet
+du formulaire est alors pré-sélectionné avec le nom de l'application. Le sujet générique
+`contact.html?sujet=developpement` sélectionne « Développement d'applications ».
+
+---
+
 ## 5. Comment fonctionne la demande de devis
 
 1. Le visiteur clique sur **« Au devis »** sur les fiches produits.
