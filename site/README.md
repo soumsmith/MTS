@@ -209,7 +209,10 @@ et ajoutez un bouton `<button type="submit" class="btn btn-primary btn-block">En
 Le site est publié automatiquement sur **GitHub Pages** à partir du dépôt
 [github.com/soumsmith/MTS](https://github.com/soumsmith/MTS).
 
-**Adresse du site : https://soumsmith.github.io/MTS/**
+**Adresse du site : https://mastertechnologysystems.com**
+
+L'ancienne adresse `https://soumsmith.github.io/MTS/` redirige automatiquement vers le
+domaine. Le fichier `site/CNAME` déclare ce domaine à GitHub : ne le supprimez pas.
 
 ### Comment ça marche
 
@@ -230,12 +233,23 @@ En cas de besoin, on peut aussi relancer la publication à la main depuis cet on
 Dans le dépôt GitHub : **Settings → Pages → Build and deployment → Source : `GitHub Actions`**.
 Sans ce réglage, le workflow échoue et le site ne se publie pas.
 
-### Brancher un nom de domaine (`.ci` ou `.com`)
+### Le nom de domaine
 
-1. Achetez le domaine, puis chez votre registrar créez un enregistrement `CNAME`
-   pointant `www` vers `soumsmith.github.io`.
-2. Dans **Settings → Pages → Custom domain**, saisissez le domaine et validez.
-3. Cochez **Enforce HTTPS** une fois le certificat généré (quelques minutes).
+Le domaine `mastertechnologysystems.com` est géré chez **OVH**. Sa zone DNS doit contenir :
+
+| Type  | Sous-domaine | Cible                 |
+|-------|--------------|-----------------------|
+| A     | `@`          | `185.199.108.153`     |
+| A     | `@`          | `185.199.109.153`     |
+| A     | `@`          | `185.199.110.153`     |
+| A     | `@`          | `185.199.111.153`     |
+| CNAME | `www`        | `soumsmith.github.io.`|
+
+Les enregistrements **MX** d'OVH doivent rester en place : ce sont eux qui gèrent la
+messagerie du domaine. Les supprimer couperait la réception des e-mails.
+
+Le certificat HTTPS est généré automatiquement par GitHub dans les minutes qui suivent
+la mise en place du DNS. Cochez ensuite **Settings → Pages → Enforce HTTPS**.
 
 ### Autres hébergements possibles
 
