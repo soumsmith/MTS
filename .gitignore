@@ -13,3 +13,6 @@ desktop.ini
 # Archives et fichiers temporaires
 *.tmp
 *.log
+
+# Documents commerciaux : ne jamais publier (depot public)
+factures/
